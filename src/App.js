@@ -1,0 +1,40 @@
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import StudentList from "./pages/StudentList";
+import Contact from "./pages/Contact";
+import FavouriteStudents from "./pages/FavouriteStudents";
+
+import StudentProvider from "./context/StudentContext";
+import "./App.css";
+
+function App() {
+  return (
+    <StudentProvider>
+      <BrowserRouter>
+        <Navbar />
+
+        <Routes>
+          <Route path="/" element={<StudentList />} />
+
+          <Route
+            path="/favourites"
+            element={<FavouriteStudents />}
+          />
+
+          <Route
+            path="/contact"
+            element={<Contact />}
+          />
+        </Routes>
+      </BrowserRouter>
+    </StudentProvider>
+  );
+}
+
+export default App;
